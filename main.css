@@ -1,0 +1,505 @@
+/* roboto-300 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/roboto-v51-latin-300.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* roboto-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/roboto-v51-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* roboto-500 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/roboto-v51-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* roboto-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 600;
+  src: url("../fonts/roboto-v51-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* roboto-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/roboto-v51-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --orange: rgba(255, 117, 0, 1);
+}
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+body {
+  font-family: "Roboto";
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header {
+  width: 100%;
+}
+
+.navbar {
+  width: 100%;
+  border-top: 5px solid var(--orange);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.nav-btn {
+  width: 157px;
+  height: 39px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 100%;
+  letter-spacing: 0.5px;
+  background-color: var(--orange);
+}
+
+.bar {
+  display: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  .nav-link {
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 100%;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px;
+  }
+
+  .nav-link:focus {
+    border-bottom: 3px solid var(--orange);
+  }
+}
+
+main {
+  flex-grow: 1;
+}
+
+@media only screen and (max-width: 1200px) {
+  .nav-links {
+    display: none;
+  }
+
+  .bar {
+    width: 40px;
+    height: 40px;
+    display: block;
+  }
+
+  .nav-container {
+    padding: 30px;
+    gap: 160px;
+  }
+}
+
+.hero {
+  background-color: var(--text-color);
+  padding: 80px 0;
+}
+
+.herowrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hero-content {
+  width: 387px;
+  h1 {
+    font-family: "Roboto Condensed";
+    color: var(--full-whtie);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+
+  p {
+    color: var(--full-whtie);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0.5px;
+    margin-bottom: 32px;
+  }
+}
+
+.hero-img {
+  position: relative; /* Pseudo-element aynan shu blokga nisbatan joylashadi */
+  display: inline-block; /* Konteyner rasm o'lchamida bo'lishi uchun */
+  z-index: 1; /* Qatlam boshlanishi */
+  margin-bottom: -150px;
+}
+
+.hero-img img {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.hero-img::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 100%;
+  height: 100%;
+  background-color: var(--button-color);
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  transition: all 0.4s ease;
+  transform: translate(-10px, -10px);
+}
+
+.hero-img:hover::after {
+  opacity: 0.8;
+  transform: translate(10px, 10px);
+}
+
+/* >======================================================================================== */
+
+/* Main style */
+
+main {
+  flex-grow: 1;
+}
+
+.publishwrap {
+  padding: 210px 0;
+}
+.publish-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 435px;
+
+  h2 {
+    font-family: "Roboto Condensed";
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+    margin-bottom: 72px;
+  }
+}
+
+.publish-bottom {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 40px;
+}
+
+.box {
+  width: 340px;
+
+  img {
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-family: " Roboto Condensed";
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--text-color);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0.5px;
+  }
+}
+/* >================================================================= */
+
+/* Books section style */
+
+.books {
+  padding-top: 245px;
+  padding-bottom: 160px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.bookswrap {
+  background-color: var(--links-color);
+  border-radius: 12px;
+  display: flex;
+  gap: 92px;
+}
+.books-content {
+  padding: 64px 0 64px 64px;
+
+  h2 {
+    font-family: "Roboto Condensed";
+    color: var(--full-whtie);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+    width: 373px;
+    margin-bottom: 24px;
+  }
+
+  p {
+    color: var(--full-whtie);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+}
+
+.books-content p:nth-of-type(2) {
+  margin-bottom: 24px;
+
+  span {
+    color: var(--button-color);
+  }
+}
+.books-img img {
+  transform: translateY(-70px);
+}
+
+/* >======================================================================== */
+
+/* Fotter style */
+
+.contacts {
+  background-color: rgba(248, 248, 248, 1);
+  padding: 56px 0;
+}
+
+.contactwrap {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.con-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.applications {
+  display: flex;
+  gap: 16px;
+
+  i {
+    font-size: 24px;
+  }
+}
+
+.applications i:hover {
+  color: var(--button-color);
+}
+
+.cont-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 68px;
+}
+.column1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-color);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+}
+
+.column1 p:hover {
+  color: var(--button-color);
+}
+
+@media only screen and (max-width: 550px) {
+  .nav-container {
+    gap: 100px;
+  }
+
+  .bar {
+    width: 25px;
+    height: 25px;
+  }
+
+  .logo {
+    width: 180px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .publishwrap {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .books-img img {
+    width: 340px;
+  }
+}
+
+@media (max-width: 925px) {
+  .links {
+    display: none;
+  }
+
+  .hero-img img {
+    width: 410px;
+    height: 410px;
+    margin-bottom: -450px;
+  }
+
+  .books-img img {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none;
+  }
+
+  .hero-img img {
+    width: 310px;
+    padding-top: 50%;
+  }
+}
+
+@media (max-width: 550px) {
+  .navbar img {
+    width: 150px;
+  }
+
+  .navbar {
+    gap: 15px;
+  }
+
+  .nav-rigth button {
+    width: 150px;
+    font-size: 10px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .hero-img img {
+    display: none;
+  }
+
+  .publish-top {
+    width: 349px;
+    h2 {
+      font-size: 43px;
+    }
+  }
+
+  .publish-bottom {
+    flex-direction: column;
+  }
+
+  .con-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cont-bottom {
+    flex-direction: column;
+  }
+
+  .books-content {
+    width: 250px;
+    padding-left: 25px;
+
+    h2 {
+      width: 200px;
+      font-size: 24px;
+    }
+
+    p {
+      width: 200px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 376px) {
+  .navbar {
+    gap: 10px;
+  }
+
+  .box {
+    width: 240px;
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .publish-top {
+    width: 240px;
+    h2 {
+      font-size: 40px;
+    }
+  }
+}
